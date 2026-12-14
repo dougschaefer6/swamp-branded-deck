@@ -24,3 +24,7 @@ workflows:
   - compose-branded-deck.yaml
 skills:
   - branded-deck
+
+# Resolve models, workflows and skills relative to this manifest (repo-root layout).
+paths:
+  base: manifest
