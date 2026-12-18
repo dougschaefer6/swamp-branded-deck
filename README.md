@@ -7,6 +7,10 @@ converting the result to PPTX.
 
 ## What's inside
 
+The package has two parts, a workflow that does the mechanical rendering and a
+skill that carries the judgment around it, and they are meant to be used
+together:
+
 - **`compose-branded-deck` workflow** runs `@dougschaefer/openai-document`'s
   `webpageDesign` method: GPT vision matches a reference design (a page URL or
   image) and a headless browser renders the deck to HTML, PDF, and PNG.
@@ -17,13 +21,13 @@ converting the result to PPTX.
 
 ## Dependencies
 
-Declared in the manifest and resolved on pull:
-
-- `@dougschaefer/openai-document` >= 2026.12.14.1 — the render engine
-  (`webpageDesign`). Earlier versions accept only GPT-4o/4.1 models and reject
-  the workflow's `gpt-6.1-terra` default.
-- `@dougschaefer/writing-voice` — the copy voice profile.
-- `@dougschaefer/openai-image` — optional original imagery to embed.
+The package depends on three other extensions, all declared in the manifest and
+resolved on pull. `@dougschaefer/openai-document` >= 2026.12.14.1 is the render
+engine (`webpageDesign`), and the version floor matters, because earlier
+versions accept only GPT-4o/4.1 models and reject the workflow's
+`gpt-6.1-terra` default. `@dougschaefer/writing-voice` holds the copy voice
+profile, and `@dougschaefer/openai-image` supplies optional original imagery to
+embed.
 
 ## Setup the consumer completes
 
@@ -41,6 +45,9 @@ per-environment and do not travel with the extension:
 
 ## Usage
 
+A run takes the voiced brief, at least one design reference, and the brand
+tokens, and writes the rendered deck under a base name you choose:
+
 ```bash
 swamp workflow run @dougschaefer/compose-branded-deck --input '{
   "brief": "<slide-by-slide copy + layout directives, authored in voice>",
@@ -55,6 +62,9 @@ for the full process, including authoring the brief in voice and converting the
 PDF to PPTX.
 
 ### Workflow inputs
+
+Only `brief` and `references` are required; everything else has a default that
+suits a standard 16:9 deck:
 
 | Input | Default | Purpose |
 | --- | --- | --- |
